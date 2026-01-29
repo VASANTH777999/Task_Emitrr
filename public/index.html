@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect Four By Vasanth - Multiplayer Game</title>
+  <meta name="description" content="Play Connect Four online with friends or challenge our competitive AI bot">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div id="app" class="app-container">
+
+    <!-- Auth Page -->
+    <div id="auth-page" class="page active">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1 class="logo">🎮 Connect Four By Vasanth</h1>
+          <p class="tagline">Challenge players worldwide or face our competitive AI</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="register">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Enter your username" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <span>Login</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div class="auth-aux-links">
+            <a href="#" id="forgot-password-link">Forgot Password?</a>
+          </div>
+          <div id="login-error" class="error-message"></div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="register-username">Username</label>
+            <input type="text" id="register-username" placeholder="Choose a username (min 3 chars)" required
+              minlength="3">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" placeholder="Choose a password (min 6 chars)" required
+              minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <span>Create Account</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div class="auth-aux-links">
+            <a href="#" id="back-to-login-link">Already have an account? Login</a>
+          </div>
+          <div id="register-error" class="error-message"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+      <nav class="navbar">
+        <div class="nav-brand">🎮 Connect Four By Vasanth</div>
+        <div class="nav-user">
+          <span id="username-display"></span>
+          <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-container">
+        <div class="active-users-stat">
+          <span class="pulse-dot"></span>
+          <span id="active-users-count">0</span> Users Online
+        </div>
+        <h2 class="dashboard-title">Select a Game</h2>
+
+        <div class="game-cards">
+          <div class="game-card" id="connect-four-card">
+            <div class="card-icon">🔴🟡</div>
+            <h3>Connect Four</h3>
+            <p>Classic 4-in-a-row strategy game</p>
+            <div class="card-stats">
+              <div class="stat">
+                <span class="stat-label">Your Wins</span>
+                <span class="stat-value" id="user-wins">0</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Win Rate</span>
+                <span class="stat-value" id="user-winrate">0%</span>
+              </div>
+            </div>
+            <button class="btn btn-play">
+              <span>Play Now</span>
+              <div class="btn-glow"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <div class="leaderboard-section">
+          <h3>🏆 Leaderboard</h3>
+          <div id="leaderboard-container" class="leaderboard-list">
+            <div class="loading">Loading leaderboard...</div>
+          </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="analytics-section">
+          <h3>📊 Game Analytics</h3>
+          <div id="analytics-container" class="analytics-grid">
+            <div class="analytics-card">
+              <div class="analytics-label">Total Games</div>
+              <div class="analytics-value" id="total-games">0</div>
+            </div>
+            <div class="analytics-card">
+              <div class="analytics-label">Avg Duration</div>
+              <div class="analytics-value" id="avg-duration">0s</div>
+            </div>
+            <div class="analytics-card">
+              <div class="analytics-label">Player Wins</div>
+              <div class="analytics-value" id="player-wins">0</div>
+            </div>
+            <div class="analytics-card">
+              <div class="analytics-label">Bot Wins</div>
+              <div class="analytics-value" id="bot-wins">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Page -->
+    <div id="game-page" class="page">
+      <nav class="navbar">
+        <div class="nav-brand">🎮 Connect Four By Vasanth</div>
+        <div class="nav-user">
+          <span id="game-username-display"></span>
+          <button id="back-to-dashboard" class="btn btn-secondary">Back to Dashboard</button>
+        </div>
+      </nav>
+
+      <div class="game-container">
+        <!-- Game Status -->
+        <div id="game-status" class="game-status">
+          <div class="status-message">Searching for opponent...</div>
+        </div>
+
+        <!-- Game Info -->
+        <div id="game-info" class="game-info hidden">
+          <div class="player-info">
+            <div class="player player-1">
+              <div class="player-disc disc-red"></div>
+              <span id="player1-name">You</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="player player-2">
+              <div class="player-disc disc-yellow"></div>
+              <span id="player2-name">Opponent</span>
+            </div>
+          </div>
+          <div id="turn-indicator" class="turn-indicator">
+            Your turn
+          </div>
+        </div>
+
+        <!-- Game Board -->
+        <div id="game-board-container" class="board-container hidden">
+          <div id="game-board" class="game-board">
+            <!-- Board will be generated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Exit Match Button -->
+        <div id="game-actions" class="game-actions hidden">
+          <button id="exit-game-btn" class="btn btn-danger">Exit Match</button>
+        </div>
+
+        <!-- Game Result Modal -->
+        <div id="game-result-modal" class="modal hidden">
+          <div class="modal-content">
+            <div id="result-icon" class="result-icon">🎉</div>
+            <h2 id="result-title">You Won!</h2>
+            <p id="result-message">Congratulations on your victory!</p>
+            <div class="modal-actions">
+              <button id="play-again-btn" class="btn btn-primary">
+                <span>Play Again</span>
+                <div class="btn-glow"></div>
+              </button>
+              <button id="view-reason-btn" class="btn btn-secondary">View Reason</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reconnection Modal -->
+    <div id="reconnect-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="result-icon">🔄</div>
+        <h2>Resume Game?</h2>
+        <p>You have an active game against <span id="reconnect-opponent"></span>. Would you like to resume?</p>
+        <div class="modal-actions">
+          <button id="reconnect-confirm-btn" class="btn btn-primary">
+            <span>Resume</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button id="reconnect-cancel-btn" class="btn btn-secondary">Cancel Match</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Order Modal -->
+    <div id="start-order-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="result-icon">⚖️</div>
+        <h2 id="start-order-title">Who starts first?</h2>
+        <p id="start-order-subtitle">Choose who makes the first move in this match.</p>
+        <div class="modal-actions">
+          <button id="start-me-btn" class="btn btn-primary">
+            <span>I'll Start</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button id="start-alt-btn" class="btn btn-secondary">
+            <span id="start-alt-text">Bot Starts</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Order Decision Modal -->
+    <div id="start-decision-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="result-icon">⚖️</div>
+        <h2>Select who starts first?</h2>
+        <p><span id="order-requester-name" style="font-weight: 800; color: var(--primary-light);"></span> wants you to
+          decide the starting order.</p>
+        <div class="modal-actions">
+          <button id="decide-me-btn" class="btn btn-primary">
+            <span>I'll Start</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button id="decide-them-btn" class="btn btn-secondary">
+            <span>Opponent Starts</span>
+          </button>
+          <button id="decide-ask-back-btn" class="btn btn-outline">
+            <span>Ask Opponent back</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match Invite Modal -->
+    <div id="invite-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="result-icon">⚔️</div>
+        <h2>Match Challenge!</h2>
+        <p><span id="inviter-name" style="font-weight: 800; color: var(--primary-light);"></span> has invited you to a
+          match.</p>
+        <div class="modal-actions">
+          <button id="accept-invite-btn" class="btn btn-primary">
+            <span>Accept</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button id="decline-invite-btn" class="btn btn-secondary">
+            <span>Decline</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
